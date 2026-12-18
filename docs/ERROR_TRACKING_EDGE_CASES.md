@@ -50,3 +50,17 @@ The value is read by `_float_env()` in `config.py` and then passed to `_clamp_sa
 
 - **`sentry-sdk` is not installed:** it is not listed in `backend/requirements.txt`. With a valid DSN, the import fails, `sentry_init_failed` is logged and the function returns `False`. The application keeps running.
 - **`sentry_sdk.init()` raises an error:** the error is caught, logged as `sentry_init_failed`, and the function returns `False`.
+---
+
+## Examples
+
+```bash
+# Sentry on, tracing 10% of requests
+SENTRY_DSN=https://<key>@<host>/<project>
+SENTRY_TRACES_SAMPLE_RATE=0.1
+
+# Sentry off (the default): leave SENTRY_DSN unset
+
+# Rate above 1.0 is clamped to 1.0 (traces every request)
+SENTRY_TRACES_SAMPLE_RATE=5
+```
